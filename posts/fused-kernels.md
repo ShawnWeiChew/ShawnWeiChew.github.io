@@ -279,7 +279,7 @@ As expected, fused kernels run **much** faster than their serially run counterpa
 
 **Ramblings**
 
-It is my belief that the introduction of the `tcgen05` instruction (which can be issued by a single warp, rather than a warpgroup) and tensor memory (which reduces the number of registers required for a GEMM) have helped pave the way for such warp-specialized designs, some of which may not have been possible for the hopper chips.
+On choosing between warp-specialization (have every single SM handle both comp and comm) and sm-specialization (split into comp and comm SMs), it is my belief that the introduction of the `tcgen05` instruction (which can be issued by a single warp, rather than a warpgroup) and tensor memory (which reduces the number of registers required for a GEMM) have greatly favored warp-specialized kernels, especially those that aim to achieve high throughput within the scale-up domain.
 
 The strategies and techniques in this article only cover the scale-up domain. To learn how to scale the kernels to the scale-out (cross node RDMA) domain, check out [mKernel](https://github.com/uccl-project/mKernel)'s delightful hopper kernels!
 
